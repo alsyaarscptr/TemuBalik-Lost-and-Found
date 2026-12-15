@@ -13,7 +13,7 @@ TemuBalik adalah aplikasi barang hilang dan ditemukan berbasis web dan mobile ya
 
 **Fitur Utama**
 
-1. **Autentikasi** — daftar, masuk, lupa kata sandi, pemulihan sesi, dan proteksi halaman privat.
+1. **Autentikasi** — daftar, masuk, lupa kata sandi, pemulihan sesi, dan proteksi halaman privat (middleware web + protected route + RLS).
 2. **Laporan Hilang & Ditemukan** — buat laporan dengan foto, pencarian nama barang, filter kategori/status, dan paginasi.
 3. **Detail & Aksi Pemilik** — lihat detail laporan, edit, tandai selesai, dan hapus laporan milik sendiri.
 4. **Chat Real-time** — tombol **Hubungi pelapor** membuka percakapan dengan pemilik laporan dan pesan diperbarui tanpa refresh.
@@ -106,7 +106,7 @@ npx expo start
 ```
 
 - Web lokal: buka `http://localhost:8081`
-- Preview online: **https://temubalik-foundnlost--75xneaoiby.expo.app**
+- Preview online: **https://temubalik-foundnlost--f3lmt33a2s.expo.app**
 
 ### Kredensial Uji Coba
 
@@ -139,6 +139,7 @@ Tidak ada akun uji bawaan di repository. Buat akun melalui halaman **Daftar** (`
 TemuBalik-Lost-and-Found/
 ├── src/
 │   ├── app/                     # Route Expo Router / halaman aplikasi
+│   │   ├── +middleware.ts       # Middleware autentikasi web
 │   │   ├── (tabs)/              # Beranda, Hilang, Ditemukan, Profil
 │   │   ├── barang/[id].tsx      # Detail laporan
 │   │   ├── laporan/             # Buat, edit, dan Laporan Saya
