@@ -158,7 +158,6 @@ TemuBalik-Lost-and-Found/
 ├── supabase/
 │   └── migrations/              # Skema database, RLS, Storage, dan chat
 ├── assets/                      # Ikon, gambar, dan aset aplikasi
-├── docs/                        # Dokumen pengujian dan bukti
 ├── scripts/                     # Skrip utilitas proyek
 ├── .env.example                 # Contoh variabel environment
 ├── app.json                     # Konfigurasi Expo
