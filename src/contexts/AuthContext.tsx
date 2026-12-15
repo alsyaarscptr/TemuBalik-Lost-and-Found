@@ -4,6 +4,7 @@ import { AppState, Platform } from 'react-native';
 import type { Session, User } from '@supabase/supabase-js';
 
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { syncWebAuthCookie } from '@/lib/web-auth-cookie';
 
 type SignUpResult = {
   requiresEmailConfirmation: boolean;
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const { data } = client.auth.onAuthStateChange((_event, nextSession) => {
       if (!isMounted) return;
       receivedAuthEvent = true;
+      syncWebAuthCookie(nextSession?.access_token);
       setSession(nextSession);
       setIsLoading(false);
     });
@@ -70,6 +72,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       .getSession()
       .then(({ data: sessionData }) => {
         if (isMounted && !receivedAuthEvent) {
+          syncWebAuthCookie(sessionData.session?.access_token);
           setSession(sessionData.session);
           setIsLoading(false);
         }
@@ -111,6 +114,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const client = getSupabaseClient();
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) throw error;
+    syncWebAuthCookie(null);
   }, []);
 
   const value = useMemo(
